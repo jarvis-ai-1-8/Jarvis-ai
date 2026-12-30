@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Minimal sideload flavor manifest:
+      Only Floating Overlay (SYSTEM_ALERT_WINDOW) and Screen Control (AccessibilityService).
+      Calls, SMS, Contacts, All-Files Storage, DND, Write Settings, Battery Optimization, and
+      Notification Listener permissions are intentionally omitted to keep permissions simple
+      and minimize Android / Play Protect friction.
+    -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <application>
+        <!-- Sideload uses the transparent circular Crystal Medallion overlay instead of Android's
+             opaque square PiP box, avoiding shrunk corner/black-screen transitions on OEM ROMs. -->
+        <activity
+            android:name=".MainActivity"
+            android:supportsPictureInPicture="false"
+            tools:replace="android:supportsPictureInPicture" />
+
+        <service
+            android:name=".overlay.OverlayService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Visual guidance ink highlights, floating quick tools, and always-accessible 1-tap manual takeover Stop button" />
+        </service>
+
+        <!--
+          Android 12+ (API 31-36) requires android:exported="true" for AccessibilityService with an
+          intent-filter so the Android framework can bind to it reliably across all OEMs.
+          Security is strictly enforced by android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+          (system signature permission — only Android OS can bind).
+        -->
+        <service
+            android:name=".accessibility.SkydiveAccessibilityService"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/skydive_accessibility_config" />
+        </service>
+    </application>
+
+</manifest>

@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.WAKE_LOCK" tools:node="remove" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" tools:node="remove" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" tools:node="remove" />
+    <!-- Screen control, overlays and messaging declarations exist only in src/sideload. -->
+    <application>
+        <service android:name=".service.McpService" android:foregroundServiceType="specialUse|microphone" />
+        <receiver android:name=".service.BootReceiver" tools:node="remove" />
+    </application>
+</manifest>

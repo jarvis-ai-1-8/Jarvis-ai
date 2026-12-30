@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JARVIS AI</string>
+    <string name="accessibility_service_label">JARVIS AI Screen Control</string>
+    <string name="accessibility_service_description">Lets JARVIS AI tap, scroll, type, skip ads, extract text, and control app windows on your phone when you ask. You can stop or pause anytime in one tap.</string>
+    <string name="notification_listener_label">JARVIS AI Notification Reader</string>
+</resources>

@@ -1,0 +1,28 @@
+# Gradle / Android build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+*.jks
+*.keystore
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+
+# Python / runtime state
+__pycache__/
+*.pyc
+jarvis_memory.md
+jarvis_mission.json
+jarvis_workflows.json
+*.log
